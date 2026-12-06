@@ -1,0 +1,11 @@
+service wfdservice64 /system_ext/bin/wfdservice64
+    class main
+    user system
+    disabled
+    oneshot
+
+on property:vendor.wfdservice64=enable
+    start wfdservice64
+
+on property:vendor.wfdservice64=disable
+    stop wfdservice64

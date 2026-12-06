@@ -1,0 +1,218 @@
+android_app_import {
+    name: "M2461QtiPhone",
+    apk: "apps/QtiTelephony.apk",
+    filename: "QtiTelephony.apk",
+    certificate: "platform",
+    privileged: true,
+    system_ext_specific: true,
+    enforce_uses_libs: false,
+    dex_preopt: { enabled: false },
+}
+
+android_app_import {
+    name: "M2461Ims",
+    apk: "apps/ims.apk",
+    filename: "ims.apk",
+    certificate: "platform",
+    privileged: true,
+    system_ext_specific: true,
+    enforce_uses_libs: false,
+    dex_preopt: { enabled: false },
+}
+
+android_app_import {
+    name: "M2461QcrilMsgTunnel",
+    apk: "apps/qcrilmsgtunnel.apk",
+    filename: "qcrilmsgtunnel.apk",
+    certificate: "platform",
+    privileged: true,
+    system_ext_specific: true,
+    enforce_uses_libs: false,
+    dex_preopt: { enabled: false },
+}
+
+android_app_import {
+    name: "M2461QtiTelephonyService",
+    apk: "apps/QtiTelephonyService.apk",
+    certificate: "platform",
+    system_ext_specific: true,
+    enforce_uses_libs: false,
+    dex_preopt: { enabled: false },
+}
+
+dex_import {
+    name: "m2461-ims-ext-common",
+    stem: "m2461-ims-ext-common",
+    jars: ["framework/ims-ext-common.jar"],
+    system_ext_specific: true,
+}
+
+dex_import {
+    name: "m2461-qti-telephony-hidl-wrapper",
+    stem: "m2461-qti-telephony-hidl-wrapper",
+    jars: ["framework/qti-telephony-hidl-wrapper.jar"],
+    system_ext_specific: true,
+}
+
+dex_import {
+    name: "m2461-qti-telephony-utils",
+    stem: "m2461-qti-telephony-utils",
+    jars: ["framework/qti-telephony-utils.jar"],
+    system_ext_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "m2461-lib-imsvideocodec",
+    stem: "lib-imsvideocodec",
+    srcs: ["lib64/lib-imsvideocodec.so"],
+    strip: { none: true },
+    compile_multilib: "64",
+    system_ext_specific: true,
+    check_elf_files: false,
+    stl: "none",
+}
+
+cc_prebuilt_library_shared {
+    name: "m2461-lib-imsvt",
+    stem: "lib-imsvt",
+    srcs: ["lib64/lib-imsvt.so"],
+    strip: { none: true },
+    compile_multilib: "64",
+    system_ext_specific: true,
+    check_elf_files: false,
+    stl: "none",
+}
+
+cc_prebuilt_library_shared {
+    name: "m2461-lib-imsvtextutils",
+    stem: "lib-imsvtextutils",
+    srcs: ["lib64/lib-imsvtextutils.so"],
+    strip: { none: true },
+    compile_multilib: "64",
+    system_ext_specific: true,
+    check_elf_files: false,
+    stl: "none",
+}
+
+cc_prebuilt_library_shared {
+    name: "m2461-lib-imsvtutils",
+    stem: "lib-imsvtutils",
+    srcs: ["lib64/lib-imsvtutils.so"],
+    strip: { none: true },
+    compile_multilib: "64",
+    system_ext_specific: true,
+    check_elf_files: false,
+    stl: "none",
+}
+
+cc_prebuilt_library_shared {
+    name: "m2461-libdiag_system",
+    stem: "libdiag_system",
+    srcs: ["lib64/libdiag_system.so"],
+    strip: { none: true },
+    compile_multilib: "64",
+    system_ext_specific: true,
+    check_elf_files: false,
+    stl: "none",
+}
+
+cc_prebuilt_library_shared {
+    name: "m2461-libimscamera_jni",
+    stem: "libimscamera_jni",
+    srcs: ["lib64/libimscamera_jni.so"],
+    strip: { none: true },
+    compile_multilib: "64",
+    system_ext_specific: true,
+    check_elf_files: false,
+    stl: "none",
+}
+
+cc_prebuilt_library_shared {
+    name: "m2461-libimsmedia_jni",
+    stem: "libimsmedia_jni",
+    srcs: ["lib64/libimsmedia_jni.so"],
+    strip: { none: true },
+    compile_multilib: "64",
+    system_ext_specific: true,
+    check_elf_files: false,
+    stl: "none",
+}
+
+cc_prebuilt_library_shared {
+    name: "m2461-vendor.qti.ImsRtpService-V2-ndk",
+    stem: "vendor.qti.ImsRtpService-V2-ndk",
+    srcs: ["lib64/vendor.qti.ImsRtpService-V2-ndk.so"],
+    strip: { none: true },
+    compile_multilib: "64",
+    system_ext_specific: true,
+    check_elf_files: false,
+    stl: "none",
+}
+
+cc_prebuilt_library_shared {
+    name: "m2461-vendor.qti.diaghal-V1-ndk",
+    stem: "vendor.qti.diaghal-V1-ndk",
+    srcs: ["lib64/vendor.qti.diaghal-V1-ndk.so"],
+    strip: { none: true },
+    compile_multilib: "64",
+    system_ext_specific: true,
+    check_elf_files: false,
+    stl: "none",
+}
+
+cc_prebuilt_library_shared {
+    name: "m2461-vendor.qti.diaghal@1.0",
+    stem: "vendor.qti.diaghal@1.0",
+    srcs: ["lib64/vendor.qti.diaghal@1.0.so"],
+    strip: { none: true },
+    compile_multilib: "64",
+    system_ext_specific: true,
+    check_elf_files: false,
+    stl: "none",
+}
+
+cc_prebuilt_library_shared {
+    name: "m2461-vendor.qti.imsrtpservice@3.0",
+    stem: "vendor.qti.imsrtpservice@3.0",
+    srcs: ["lib64/vendor.qti.imsrtpservice@3.0.so"],
+    strip: { none: true },
+    compile_multilib: "64",
+    system_ext_specific: true,
+    check_elf_files: false,
+    stl: "none",
+}
+
+cc_prebuilt_library_shared {
+    name: "m2461-vendor.qti.imsrtpservice@3.1",
+    stem: "vendor.qti.imsrtpservice@3.1",
+    srcs: ["lib64/vendor.qti.imsrtpservice@3.1.so"],
+    strip: { none: true },
+    compile_multilib: "64",
+    system_ext_specific: true,
+    check_elf_files: false,
+    stl: "none",
+}
+
+// Stock Flyme RCS client (vendor.qti.imsrcs) and IMS data channel service
+// (vendor.qti.imsdatachannel): system side of the stock vendor imsdaemon /
+// vendor.qti.ims.factoryaidlservice and ims-dataservice-daemon. Both run as android.uid.phone,
+// so they are re-signed with the platform key.
+android_app_import {
+    name: "M2461ImsRcsService",
+    apk: "apps/ImsRcsService.apk",
+    filename: "ImsRcsService.apk",
+    certificate: "platform",
+    system_ext_specific: true,
+    enforce_uses_libs: false,
+    dex_preopt: { enabled: false },
+}
+
+android_app_import {
+    name: "M2461ImsDataChannelService",
+    apk: "apps/ImsDataChannelService.apk",
+    filename: "ImsDataChannelService.apk",
+    certificate: "platform",
+    system_ext_specific: true,
+    enforce_uses_libs: false,
+    dex_preopt: { enabled: false },
+}

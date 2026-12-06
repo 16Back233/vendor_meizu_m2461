@@ -1,0 +1,242 @@
+// Stock Flyme 12.7 camera (com.meizu.media.camera), patched (sha1 2bd58cf2, from the other session's /data/app install);
+// DeviceHelper.n6 forced off in 4 places (see ~/mz21-port/flymecam), re-signed with platform key.
+// Installed as a system app so it may load platform libraries (libutils etc.).
+// 2026-11-27: stock native com.meizu.imageproc.SurfaceTextureWrapper restored (sha1 bcf14670);
+// libPanoramaStitcherFor10 reads its mSurfaceTexture GLConsumer field (panorama crashed with the Java wrapper).
+
+android_app_import {
+    name: "FlymeCamera",
+    apk: "FlymeCamera.apk",
+    overrides: ["Camera2"],
+    presigned: true,
+    dex_preopt: {
+        enabled: false,
+    },
+    preprocessed: true,
+    required: [
+        "flymecam_libMNN",
+        "flymecam_libMNN_CL",
+        "flymecam_libhandgesrec",
+        "flymecam_libjni_offlinepostproc",
+        "flymecam_postproc-V1-ndk",
+        "flymecam_libmnnfacedetection",
+        "flymecam_libmnnkitcore",
+        "flymecam_libscanner",
+        "flymecam_libc++_shared",
+        "flymecam_libncnn",
+        "flymecam_libopencv_java4",
+        "libarcsoft_hdr_detection",
+        "libarcsoft_scbokeh_image",
+        "libarcsoft_scbokeh_preview",
+        "libarcsoft_supernight",
+        "libdepurple",
+        "libarcsoft_qnnhtp",
+        "libarcsoft_dualcam_refocus_image",
+        "libmpbase",
+    ],
+}
+
+cc_prebuilt_library_shared {
+    name: "libarcsoft_hdr_detection",
+    srcs: ["lib64/libarcsoft_hdr_detection.so"],
+    compile_multilib: "64",
+    check_elf_files: false,
+    strip: {
+        none: true,
+    },
+}
+
+cc_prebuilt_library_shared {
+    name: "libarcsoft_scbokeh_image",
+    srcs: ["lib64/libarcsoft_scbokeh_image.so"],
+    compile_multilib: "64",
+    check_elf_files: false,
+    strip: {
+        none: true,
+    },
+}
+
+cc_prebuilt_library_shared {
+    name: "libarcsoft_scbokeh_preview",
+    srcs: ["lib64/libarcsoft_scbokeh_preview.so"],
+    compile_multilib: "64",
+    check_elf_files: false,
+    strip: {
+        none: true,
+    },
+}
+
+cc_prebuilt_library_shared {
+    name: "libarcsoft_supernight",
+    srcs: ["lib64/libarcsoft_supernight.so"],
+    compile_multilib: "64",
+    check_elf_files: false,
+    strip: {
+        none: true,
+    },
+}
+
+cc_prebuilt_library_shared {
+    name: "libdepurple",
+    srcs: ["lib64/libdepurple.so"],
+    compile_multilib: "64",
+    check_elf_files: false,
+    strip: {
+        none: true,
+    },
+}
+
+cc_prebuilt_library_shared {
+    name: "libarcsoft_qnnhtp",
+    srcs: ["lib64/libarcsoft_qnnhtp.so"],
+    compile_multilib: "64",
+    check_elf_files: false,
+    strip: {
+        none: true,
+    },
+}
+
+cc_prebuilt_library_shared {
+    name: "libarcsoft_dualcam_refocus_image",
+    srcs: ["lib64/libarcsoft_dualcam_refocus_image.so"],
+    compile_multilib: "64",
+    check_elf_files: false,
+    strip: {
+        none: true,
+    },
+}
+
+cc_prebuilt_library_shared {
+    name: "libmpbase",
+    srcs: ["lib64/libmpbase.so"],
+    compile_multilib: "64",
+    check_elf_files: false,
+    strip: {
+        none: true,
+    },
+}
+
+cc_prebuilt_library_shared {
+    name: "flymecam_libMNN",
+    stem: "libMNN",
+    srcs: ["lib64/libMNN.so"],
+    compile_multilib: "64",
+    check_elf_files: false,
+    strip: {
+        none: true,
+    },
+}
+
+cc_prebuilt_library_shared {
+    name: "flymecam_libMNN_CL",
+    stem: "libMNN_CL",
+    srcs: ["lib64/libMNN_CL.so"],
+    compile_multilib: "64",
+    check_elf_files: false,
+    strip: {
+        none: true,
+    },
+}
+
+cc_prebuilt_library_shared {
+    name: "flymecam_libhandgesrec",
+    stem: "libhandgesrec",
+    srcs: ["lib64/libhandgesrec.so"],
+    compile_multilib: "64",
+    check_elf_files: false,
+    strip: {
+        none: true,
+    },
+}
+
+cc_prebuilt_library_shared {
+    name: "flymecam_libjni_offlinepostproc",
+    stem: "libjni_offlinepostproc",
+    srcs: ["lib64/libjni_offlinepostproc.so"],
+    compile_multilib: "64",
+    check_elf_files: false,
+    strip: {
+        none: true,
+    },
+}
+
+cc_prebuilt_library_shared {
+    name: "flymecam_libmnnfacedetection",
+    stem: "libmnnfacedetection",
+    srcs: ["lib64/libmnnfacedetection.so"],
+    compile_multilib: "64",
+    check_elf_files: false,
+    strip: {
+        none: true,
+    },
+}
+
+cc_prebuilt_library_shared {
+    name: "flymecam_libmnnkitcore",
+    stem: "libmnnkitcore",
+    srcs: ["lib64/libmnnkitcore.so"],
+    compile_multilib: "64",
+    check_elf_files: false,
+    strip: {
+        none: true,
+    },
+}
+
+cc_prebuilt_library_shared {
+    name: "flymecam_libscanner",
+    stem: "libscanner",
+    srcs: ["lib64/libscanner.so"],
+    compile_multilib: "64",
+    check_elf_files: false,
+    strip: {
+        none: true,
+    },
+}
+
+cc_prebuilt_library_shared {
+    name: "flymecam_libc++_shared",
+    stem: "libc++_shared",
+    srcs: ["lib64/libc++_shared.so"],
+    compile_multilib: "64",
+    check_elf_files: false,
+    strip: {
+        none: true,
+    },
+}
+
+cc_prebuilt_library_shared {
+    name: "flymecam_libncnn",
+    stem: "libncnn",
+    srcs: ["lib64/libncnn.so"],
+    compile_multilib: "64",
+    check_elf_files: false,
+    strip: {
+        none: true,
+    },
+}
+
+
+cc_prebuilt_library_shared {
+    name: "flymecam_libopencv_java4",
+    stem: "libopencv_java4",
+    srcs: ["lib64/libopencv_java4.so"],
+    compile_multilib: "64",
+    check_elf_files: false,
+    strip: {
+        none: true,
+    },
+}
+
+// Stock system-side postproc AIDL client (interface hash 7a753d5d, matches the stock vendor
+// service). The open-source vendor/qcom build has hash 1b695eb9 -> parcel mismatch -> the
+// vendor PostProcSessionAidl::process aborts (ubsan sub-overflow) after every shot.
+cc_prebuilt_library_shared {
+    name: "flymecam_postproc-V1-ndk",
+    stem: "vendor.qti.hardware.camera.postproc-V1-ndk",
+    srcs: ["lib64/vendor.qti.hardware.camera.postproc-V1-ndk.so"],
+    compile_multilib: "64",
+    check_elf_files: false,
+    strip: {
+        none: true,
+    },
+}

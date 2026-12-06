@@ -1,0 +1,242 @@
+android_app_import {
+    name: "M2461WfdService",
+    apk: "apk/WfdService.apk",
+    filename: "WfdService.apk",
+    certificate: "platform",
+    privileged: true,
+    system_ext_specific: true,
+    enforce_uses_libs: false,
+    dex_preopt: { enabled: false },
+}
+
+install_symlink {
+    name: "M2461WfdServiceJni",
+    system_ext_specific: true,
+    installed_location: "priv-app/M2461WfdService/lib/arm64/libwfdnative.so",
+    symlink_target: "/system_ext/lib64/libwfdnative.so",
+}
+
+cc_prebuilt_binary {
+    name: "M2461WfdNativeService",
+    stem: "wfdservice64",
+    srcs: ["bin/wfdservice64"],
+    init_rc: ["etc/m2461-wfdservice.rc"],
+    system_ext_specific: true,
+    compile_multilib: "64",
+    strip: { none: true },
+    check_elf_files: false,
+    stl: "none",
+}
+
+cc_defaults {
+    name: "m2461-wfd-prebuilt-defaults",
+    system_ext_specific: true,
+    compile_multilib: "64",
+    strip: { none: true },
+    // Imported from Flyme as a group. The linker ABI is checked against the built image.
+    check_elf_files: false,
+    stl: "none",
+}
+
+cc_prebuilt_library_shared {
+    name: "m2461-wfd-android.media.audio.common.types-V4-cpp",
+    defaults: ["m2461-wfd-prebuilt-defaults"],
+    stem: "android.media.audio.common.types-V4-cpp",
+    srcs: ["lib64/android.media.audio.common.types-V4-cpp.so"],
+}
+
+cc_prebuilt_library_shared {
+    name: "m2461-wfd-libdisplayconfig.system.qti",
+    defaults: ["m2461-wfd-prebuilt-defaults"],
+    stem: "libdisplayconfig.system.qti",
+    srcs: ["lib64/libdisplayconfig.system.qti.so"],
+}
+
+cc_prebuilt_library_shared {
+    name: "m2461-wfd-libheif",
+    defaults: ["m2461-wfd-prebuilt-defaults"],
+    stem: "libheif",
+    srcs: ["lib64/libheif.so"],
+}
+
+cc_prebuilt_library_shared {
+    name: "m2461-wfd-libhidltransport",
+    defaults: ["m2461-wfd-prebuilt-defaults"],
+    stem: "libhidltransport",
+    srcs: ["lib64/libhidltransport.so"],
+}
+
+cc_prebuilt_library_shared {
+    name: "m2461-wfd-libhwbinder",
+    defaults: ["m2461-wfd-prebuilt-defaults"],
+    stem: "libhwbinder",
+    srcs: ["lib64/libhwbinder.so"],
+}
+
+cc_prebuilt_library_shared {
+    name: "m2461-wfd-libmmosal",
+    defaults: ["m2461-wfd-prebuilt-defaults"],
+    stem: "libmmosal",
+    srcs: ["lib64/libmmosal.so"],
+}
+
+cc_prebuilt_library_shared {
+    name: "m2461-wfd-libmmparser_lite",
+    defaults: ["m2461-wfd-prebuilt-defaults"],
+    stem: "libmmparser_lite",
+    srcs: ["lib64/libmmparser_lite.so"],
+}
+
+cc_prebuilt_library_shared {
+    name: "m2461-wfd-libmmrtpdecoder",
+    defaults: ["m2461-wfd-prebuilt-defaults"],
+    stem: "libmmrtpdecoder",
+    srcs: ["lib64/libmmrtpdecoder.so"],
+}
+
+cc_prebuilt_library_shared {
+    name: "m2461-wfd-libmmrtpencoder",
+    defaults: ["m2461-wfd-prebuilt-defaults"],
+    stem: "libmmrtpencoder",
+    srcs: ["lib64/libmmrtpencoder.so"],
+}
+
+cc_prebuilt_library_shared {
+    name: "m2461-wfd-libwfdavenhancements",
+    defaults: ["m2461-wfd-prebuilt-defaults"],
+    stem: "libwfdavenhancements",
+    srcs: ["lib64/libwfdavenhancements.so"],
+}
+
+cc_prebuilt_library_shared {
+    name: "m2461-wfd-libwfdclient",
+    defaults: ["m2461-wfd-prebuilt-defaults"],
+    stem: "libwfdclient",
+    srcs: ["lib64/libwfdclient.so"],
+}
+
+cc_prebuilt_library_shared {
+    name: "m2461-wfd-libwfdcommonutils",
+    defaults: ["m2461-wfd-prebuilt-defaults"],
+    stem: "libwfdcommonutils",
+    srcs: ["lib64/libwfdcommonutils.so"],
+}
+
+cc_prebuilt_library_shared {
+    name: "m2461-wfd-libwfdconfigutils",
+    defaults: ["m2461-wfd-prebuilt-defaults"],
+    stem: "libwfdconfigutils",
+    srcs: ["lib64/libwfdconfigutils.so"],
+}
+
+cc_prebuilt_library_shared {
+    name: "m2461-wfd-libwfddisplayconfig",
+    defaults: ["m2461-wfd-prebuilt-defaults"],
+    stem: "libwfddisplayconfig",
+    srcs: ["lib64/libwfddisplayconfig.so"],
+}
+
+cc_prebuilt_library_shared {
+    name: "m2461-wfd-libwfdmminterface",
+    defaults: ["m2461-wfd-prebuilt-defaults"],
+    stem: "libwfdmminterface",
+    srcs: ["lib64/libwfdmminterface.so"],
+}
+
+cc_prebuilt_library_shared {
+    name: "m2461-wfd-libwfdmmsink",
+    defaults: ["m2461-wfd-prebuilt-defaults"],
+    stem: "libwfdmmsink",
+    srcs: ["lib64/libwfdmmsink.so"],
+}
+
+cc_prebuilt_library_shared {
+    name: "m2461-wfd-libwfdmmsrc_system",
+    defaults: ["m2461-wfd-prebuilt-defaults"],
+    stem: "libwfdmmsrc_system",
+    srcs: ["lib64/libwfdmmsrc_system.so"],
+}
+
+cc_prebuilt_library_shared {
+    name: "m2461-wfd-libwfdnative",
+    defaults: ["m2461-wfd-prebuilt-defaults"],
+    stem: "libwfdnative",
+    srcs: ["lib64/libwfdnative.so"],
+}
+
+cc_prebuilt_library_shared {
+    name: "m2461-wfd-libwfdrtsp",
+    defaults: ["m2461-wfd-prebuilt-defaults"],
+    stem: "libwfdrtsp",
+    srcs: ["lib64/libwfdrtsp.so"],
+}
+
+cc_prebuilt_library_shared {
+    name: "m2461-wfd-libwfdservice",
+    defaults: ["m2461-wfd-prebuilt-defaults"],
+    stem: "libwfdservice",
+    srcs: ["lib64/libwfdservice.so"],
+}
+
+cc_prebuilt_library_shared {
+    name: "m2461-wfd-libwfdsinksm",
+    defaults: ["m2461-wfd-prebuilt-defaults"],
+    stem: "libwfdsinksm",
+    srcs: ["lib64/libwfdsinksm.so"],
+}
+
+cc_prebuilt_library_shared {
+    name: "m2461-wfd-libwfduibcinterface",
+    defaults: ["m2461-wfd-prebuilt-defaults"],
+    stem: "libwfduibcinterface",
+    srcs: ["lib64/libwfduibcinterface.so"],
+}
+
+cc_prebuilt_library_shared {
+    name: "m2461-wfd-libwfduibcsink",
+    defaults: ["m2461-wfd-prebuilt-defaults"],
+    stem: "libwfduibcsink",
+    srcs: ["lib64/libwfduibcsink.so"],
+}
+
+cc_prebuilt_library_shared {
+    name: "m2461-wfd-libwfduibcsinkinterface",
+    defaults: ["m2461-wfd-prebuilt-defaults"],
+    stem: "libwfduibcsinkinterface",
+    srcs: ["lib64/libwfduibcsinkinterface.so"],
+}
+
+cc_prebuilt_library_shared {
+    name: "m2461-wfd-libwfduibcsrc",
+    defaults: ["m2461-wfd-prebuilt-defaults"],
+    stem: "libwfduibcsrc",
+    srcs: ["lib64/libwfduibcsrc.so"],
+}
+
+cc_prebuilt_library_shared {
+    name: "m2461-wfd-libwfduibcsrcinterface",
+    defaults: ["m2461-wfd-prebuilt-defaults"],
+    stem: "libwfduibcsrcinterface",
+    srcs: ["lib64/libwfduibcsrcinterface.so"],
+}
+
+cc_prebuilt_library_shared {
+    name: "m2461-wfd-vendor.qti.hardware.display.config-V5-ndk",
+    defaults: ["m2461-wfd-prebuilt-defaults"],
+    stem: "vendor.qti.hardware.display.config-V5-ndk",
+    srcs: ["lib64/vendor.qti.hardware.display.config-V5-ndk.so"],
+}
+
+cc_prebuilt_library_shared {
+    name: "m2461-wfd-vendor.qti.hardware.wifidisplaysession@1.0",
+    defaults: ["m2461-wfd-prebuilt-defaults"],
+    stem: "vendor.qti.hardware.wifidisplaysession@1.0",
+    srcs: ["lib64/vendor.qti.hardware.wifidisplaysession@1.0.so"],
+}
+
+cc_prebuilt_library_shared {
+    name: "m2461-wfd-vendor.qti.hardware.wifidisplaysession_aidl-V1-ndk",
+    defaults: ["m2461-wfd-prebuilt-defaults"],
+    stem: "vendor.qti.hardware.wifidisplaysession_aidl-V1-ndk",
+    srcs: ["lib64/vendor.qti.hardware.wifidisplaysession_aidl-V1-ndk.so"],
+}
